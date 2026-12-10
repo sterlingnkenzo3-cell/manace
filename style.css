@@ -1,0 +1,44 @@
+body {
+    background-color: rgb(37, 88, 62);
+    color:whitesmoke;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    padding: 12px 24px;
+    background-color: seagreen;
+    color : white;
+    border-radius : 20px;
+    text-decoration : none;
+    display : inline-block;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 0 0 24px 0;
+    text-align: center;
+}
+
+article {
+    background-color: rgba(125, 241, 177, 0.1);
+    border-radius : 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.inscription {
+    text-align: center;
+    margin-top: 40px;
+}
