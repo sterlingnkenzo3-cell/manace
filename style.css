@@ -1,44 +1,271 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: rgb(37, 88, 62);
-    color:whitesmoke;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #163a28 0%, #25583e 60%, #1c4a33 100%);
+    color: whitesmoke;
+    line-height: 1.6;
     max-width: 600px;
     margin: 0 auto;
     padding: 20px;
-    font-family: Arial, sans-serif;
 }
 
-a {
-    padding: 12px 24px;
-    background-color: seagreen;
-    color : white;
-    border-radius : 20px;
-    text-decoration : none;
-    display : inline-block;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-figure {
-    margin: 0 0 24px 0;
-    text-align: center;
-}
-
-article {
-    background-color: rgba(125, 241, 177, 0.1);
-    border-radius : 16px;
-    padding: 16px;
-    margin-bottom: 24px;
-}
-
+/* ---------- Hero ---------- */
 header {
     text-align: center;
+    padding: 40px 0 20px;
     margin-bottom: 40px;
 }
 
+h1 {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0 0 24px;
+}
+
+/* ---------- Sections et titres ---------- */
+section {
+    margin-bottom: 48px;
+}
+
+h2 {
+    margin: 0 0 20px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 4px;
+    margin-top: 8px;
+    background: darkorange;
+    border-radius: 4px;
+}
+
+/* ---------- Les 3 étapes ---------- */
+ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: etape;
+}
+
+ol li {
+    counter-increment: etape;
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 16px 16px 68px;
+    margin-bottom: 14px;
+    transition: transform 0.25s;
+}
+
+ol li::before {
+    content: counter(etape);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: darkorange;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+ol li:hover {
+    transform: translateX(6px);
+}
+
+ol h3,
+ol p {
+    margin: 0;
+}
+
+ol h3 {
+    margin-bottom: 4px;
+}
+
+/* ---------- Cartes vendeuse / taxi ---------- */
+article {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 5px solid seagreen;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+article:nth-of-type(2) {
+    border-left-color: darkorange;
+}
+
+article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+article h3 {
+    margin-top: 0;
+}
+
+article ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+article li {
+    margin: 8px 0;
+}
+
+/* ---------- Captures ---------- */
+figure {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 20px 20px 26px;
+    margin: 0 0 28px;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+figure:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+img {
+    display: block;
+    margin: 0 auto;
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+figcaption {
+    margin-top: 18px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: white;
+}
+
+figcaption::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 12px;
+    background: darkorange;
+    border-radius: 4px;
+}
+
+/* ---------- Boutons ---------- */
+a {
+    display: inline-block;
+    padding: 14px 30px;
+    background: seagreen;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+    animation: pulse 2s infinite;
+}
+
+a:hover {
+    transform: translateY(-3px) scale(1.04);
+    background: mediumseagreen;
+}
+
+/* ---------- Bloc d'inscription du bas ---------- */
 .inscription {
     text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 32px 20px;
     margin-top: 40px;
+}
+
+.inscription h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.inscription a {
+    background: darkorange;
+}
+
+.inscription a:hover {
+    background: orange;
+}
+
+/* ---------- Animations ---------- */
+@keyframes monter {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(255, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+header,
+section {
+    animation: monter 0.8s ease both;
+}
+
+/* Sur les navigateurs récents : chaque section apparaît quand on arrive dessus */
+@supports (animation-timeline: view()) {
+    section {
+        animation: monter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+/* Respecte les personnes qui coupent les animations sur leur téléphone */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
